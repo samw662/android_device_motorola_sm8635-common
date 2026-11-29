@@ -17,6 +17,8 @@ BOARD_USES_QCOM_HARDWARE := true
 
 # Kernel and boot images
 TARGET_KERNEL_SOURCE := kernel/motorola/sm8635
+# External module paths are relative to the integrated kernel checkout.
+TARGET_KERNEL_EXT_MODULE_ROOT := $(TARGET_KERNEL_SOURCE)
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_GKI.config
 TARGET_KERNEL_CLANG_VERSION := neutron
 MERGE_ALL_KERNEL_CONFIGS_AT_ONCE := true
