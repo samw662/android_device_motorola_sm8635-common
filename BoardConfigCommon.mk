@@ -15,13 +15,19 @@ TARGET_NO_BOOTLOADER := true
 TARGET_BOARD_PLATFORM := pineapple
 BOARD_USES_QCOM_HARDWARE := true
 
-# Kernel and boot images
+# Independently built kernel and matching module artifacts.
 TARGET_KERNEL_SOURCE := kernel/motorola/sm8635
-# External module paths are relative to the integrated kernel checkout.
-TARGET_KERNEL_EXT_MODULE_ROOT := $(TARGET_KERNEL_SOURCE)
+# Lineage requires a configuration when the kernel source exists, even when
+# selecting a prebuilt; CTWO appends its device fragment after this list.
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_GKI.config
-TARGET_KERNEL_CLANG_VERSION := neutron
-MERGE_ALL_KERNEL_CONFIGS_AT_ONCE := true
+SM8635_KERNEL_PREBUILT_DIR := device/motorola/sm8635-common/kernel-prebuilt
+TARGET_PREBUILT_KERNEL := $(SM8635_KERNEL_PREBUILT_DIR)/Image
+TARGET_FORCE_PREBUILT_KERNEL := true
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_PREBUILT_DTBIMAGE_DIR := $(SM8635_KERNEL_PREBUILT_DIR)/dtb
+BOARD_PREBUILT_DTBOIMAGE := $(SM8635_KERNEL_PREBUILT_DIR)/dtbo.img
+
+# Boot images
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE += bootconfig
