@@ -26,6 +26,8 @@ TARGET_FORCE_PREBUILT_KERNEL := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(SM8635_KERNEL_PREBUILT_DIR)/dtb
 BOARD_PREBUILT_DTBOIMAGE := $(SM8635_KERNEL_PREBUILT_DIR)/dtbo.img
+# Checked-in placement and load policy; artifacts are published separately.
+include device/motorola/sm8635-common/KernelModules.mk
 
 # Boot images
 BOARD_KERNEL_IMAGE_NAME := Image
