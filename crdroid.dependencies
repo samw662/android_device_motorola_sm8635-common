@@ -1,0 +1,7 @@
+[
+  {
+    "repository": "LineageOS/android_hardware_motorola",
+    "target_path": "hardware/motorola",
+    "branch": "lineage-24.0"
+  }
+]
