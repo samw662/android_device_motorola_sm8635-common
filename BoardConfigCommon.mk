@@ -12,7 +12,7 @@ TARGET_CPU_VARIANT_RUNTIME := kryo300
 
 # Platform
 TARGET_NO_BOOTLOADER := true
-TARGET_BOARD_PLATFORM := cliffs
+TARGET_BOARD_PLATFORM := pineapple
 BOARD_USES_QCOM_HARDWARE := true
 
 # Kernel and boot images
