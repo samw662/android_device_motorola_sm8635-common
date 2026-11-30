@@ -27,7 +27,11 @@ module = ExtractUtilsModule(
     lib_fixups={
         **lib_fixups,
         (
+            'android.hardware.bluetooth.audio-V3-ndk',
             'libtensorflowlite_c',
+            'vendor.qti.hardware.bluetooth.audio-V2-ndk',
+            'vendor.qti.hardware.bluetooth_audio@2.0',
+            'vendor.qti.hardware.bluetooth_audio@2.1',
         ): stock_audio_lib,
     },
     blob_fixups={

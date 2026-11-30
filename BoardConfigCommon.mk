@@ -123,6 +123,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += device/motorola/sm8635-common/sepolicy/vendor
 
 # Shared graphics driver selection.
 TARGET_VENDOR_PROP += device/motorola/sm8635-common/vendor.prop
+TARGET_SYSTEM_EXT_PROP += device/motorola/sm8635-common/system_ext.prop
 
 # Generated proprietary board configuration
 include vendor/motorola/sm8635-common/BoardConfigVendor.mk

@@ -4,3 +4,8 @@
 # Select the proprietary Adreno driver family.
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
+
+# Initialize the stock QTI Bluetooth factories through the primary HAL.
+vendor.audio.feature.a2dp_offload.enable=true
+vendor.audio.feature.hfp.enable=true
+ro.bluetooth.a2dp_offload.supported=true

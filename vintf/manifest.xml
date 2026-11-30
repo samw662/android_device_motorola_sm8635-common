@@ -1,3 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- CTWO shipped at API 34; providers supply their own VINTF fragments. -->
-<manifest version="1.0" type="device" target-level="8" />
+<manifest version="1.0" type="device" target-level="8">
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.audio</name>
+        <version>3</version>
+        <fqname>IBluetoothAudioProviderFactory/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.qti.hardware.bluetooth_audio</name>
+        <transport>hwbinder</transport>
+        <fqname>@2.1::IBluetoothAudioProvidersFactory/default</fqname>
+    </hal>
+</manifest>
