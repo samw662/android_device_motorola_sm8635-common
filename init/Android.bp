@@ -1,0 +1,9 @@
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+prebuilt_etc {
+    name: "init.sm8635.rc",
+    src: "init.sm8635.rc",
+    sub_dir: "init",
+    vendor: true,
+}
