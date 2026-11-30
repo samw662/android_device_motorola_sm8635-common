@@ -106,5 +106,10 @@ TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
+# SELinux: platform selector chooses sm8650 policy for pineapple.
+include device/qcom/sepolicy_vndr/SEPolicy.mk
+include hardware/motorola/sepolicy/qti/SEPolicy.mk
+include device/lineage/sepolicy/common/sepolicy.mk
+
 # Generated proprietary board configuration
 include vendor/motorola/sm8635-common/BoardConfigVendor.mk
