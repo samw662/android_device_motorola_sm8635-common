@@ -1,0 +1,8 @@
+# CamX registers the ArcSoft postprocessing service in the camera HAL process.
+type vendor_hal_arcsoft_camera_postproc_service, hal_service_type, protected_service, service_manager_type;
+add_service(hal_camera_default, vendor_hal_arcsoft_camera_postproc_service)
+
+# The matched CDSP RPC client looks up the stock DSP HIDL service.
+hal_client_domain(hal_camera_default, vendor_hal_dspmanager)
+hwbinder_use(vendor_cdsprpcd)
+hal_client_domain(vendor_cdsprpcd, vendor_hal_dspmanager)

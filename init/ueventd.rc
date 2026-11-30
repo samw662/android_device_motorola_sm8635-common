@@ -4,3 +4,12 @@
 /dev/msm_audio_ion        0660   system   audio
 /dev/msm_audio_ion_cma    0660   system   audio
 /dev/dma_heap/qcom,system 0444   system   system
+
+# Stock camera media, synchronization, and accelerator nodes.
+/dev/video*              0660   system   camera
+/dev/media*              0660   system   camera
+/dev/v4l-subdev*          0660   system   camera
+/dev/cvp*                0660   system   camera
+/dev/synx_device          0660   root     camera
+/dev/ubwcp               0660   root     camera
+/dev/laser               0660   system   camera

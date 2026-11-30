@@ -93,6 +93,12 @@ vendor/etc/eva/facelandmark/weight_2.dat
 vendor/etc/eva/facelandmark/weight_3_1.dat
 vendor/etc/eva/facelandmark/weight_3_2.dat
 vendor/etc/eva/itof/tuning_params_sensor_type_1.json
+vendor/etc/init/vendor.qti.camera.provider-service_64.rc
+vendor/etc/vintf/manifest/vendor.arcsoft.hardware.camera.postproc.xml
+vendor/etc/vintf/manifest/vendor.qti.camera.aon-impl.xml
+vendor/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml
+vendor/etc/vintf/manifest/vendor.qti.camera.postproc-impl.xml
+vendor/etc/vintf/manifest/vendor.qti.camera.provider.xml
 vendor/lib64/camera/bitmlconfig.bin
 vendor/lib64/camera/bitmlconfig_sm8635.bin
 vendor/lib64/camera/com.qti.tuned.default.bin
@@ -366,10 +372,15 @@ vendor/lib/rfsa/adsp/libmlawbpostproc_dsp_skel.so
 
 # Shared CDSP transport and media interfaces required by camera
 vendor/bin/cdsprpcd
+vendor/etc/init/vendor.qti.cdsprpc-service.rc
 vendor/lib64/libcdsp_default_listener.so
 vendor/lib64/libcdsprpc.so
 vendor/lib64/vendor.qti.hardware.vpp@1.1.so
 vendor/lib64/vendor.qti.hardware.vpp@1.2.so
+
+# Camera performance client ABI; performance service integration is separate
+vendor/lib64/libqti-perfd-client.so
+vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so
 
 # Adreno graphics userspace (CTWO stock vendor)
 vendor/lib64/egl/eglSubDriverAndroid.so
