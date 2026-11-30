@@ -73,6 +73,10 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
 # Common device manifest; service packages contribute their fragments.
 DEVICE_MANIFEST_FILE += device/motorola/sm8635-common/vintf/manifest.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml \
+    hardware/motorola/vintf/device_framework_matrix.xml
+DEVICE_MATRIX_FILE += hardware/qcom-caf/common/compatibility_matrix.xml
 
 # Vendor identities for init and generated passwd/group files.
 TARGET_FS_CONFIG_GEN += device/motorola/sm8635-common/config.fs
