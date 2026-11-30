@@ -1,0 +1,21 @@
+# Qualcomm vendor module soft dependencies from the CTWO kernel policy.
+options q6_notifier_dlkm softdep pre: qcom_q6v5_pas
+options c1dcvs_scmi_v2 softdep pre: qcom_scmi_client
+options msm_video softdep pre: subsys-pil-tz msm-mmrm
+options mpam softdep pre: qcom_scmi_client
+options msm_kgsl softdep pre: arm_smmu nvmem_qfprom socinfo
+options msm_performance softdep pre: qcom_scmi_client
+options msm_eva softdep pre: msm-mmrm
+options msm_eva softdep pre: synx-driver
+options msm_eva softdep pre: frpc-adsprpc
+options ipclite softdep pre: qcom_hwspinlock
+options dynpf_scmi softdep pre: qcom_scmi_client
+options qsee_ipc_irq_bridge softdep pre: qcom_ipcc
+options dwc3_msm softdep pre: phy-generic phy-msm-snps-hs phy-msm-ssusb-qmp eud
+options machine_dlkm softdep pre: bt_fm_slim
+options ipam softdep pre: subsys-pil-tz
+options ipam softdep pre: qcom-arm-smmu-mod
+options leds_qti_tri_led softdep pre: pwm-qti-lpg
+options memlat softdep pre: qcom_scmi_client
+options i2c_msm_geni softdep pre: i2c-dev
+options machine_dlkm softdep pre: btfmcodec
