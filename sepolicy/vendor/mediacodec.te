@@ -1,0 +1,2 @@
+# The Qualcomm video preprocessing filter uses EVA synchronization.
+allow mediacodec vendor_synx_device:chr_file rw_file_perms;

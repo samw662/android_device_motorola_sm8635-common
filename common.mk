@@ -43,6 +43,9 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
 
+PRODUCT_COPY_FILES += \
+    device/motorola/sm8635-common/init/init.qti.media.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.qti.media.rc
+
 # PAL client used by the Qualcomm audio Codec2 hardware components.
 PRODUCT_PACKAGES += libpalclient
 
