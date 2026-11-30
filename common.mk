@@ -18,6 +18,7 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery \
     init.sm8635.rc \
+    toolbox_vendor \
     sm8635_kiwi_WCNSS_prc_cfg_ini_symlink \
     sm8635_kiwi_WCNSS_qcom_cfg_ini_symlink \
     sm8635_kiwi_wlan_mac_bin_symlink \
@@ -40,6 +41,10 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml
+
+# Stock system loader reads this blocklist from vendor_dlkm.
+PRODUCT_COPY_FILES += \
+    device/motorola/sm8635-common/modules.blocklist.system_dlkm:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/system_dlkm.modules.blocklist
 
 # Install the same storage and encryption policy for first stage and vold.
 PRODUCT_COPY_FILES += \

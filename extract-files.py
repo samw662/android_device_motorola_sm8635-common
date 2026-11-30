@@ -5,6 +5,7 @@
 #
 
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
+from extract_utils.fixups_blob import blob_fixup
 
 namespace_imports = [
     'device/motorola/sm8635-common',
@@ -15,6 +16,10 @@ module = ExtractUtilsModule(
     'sm8635-common',
     'motorola',
     namespace_imports=namespace_imports,
+    blob_fixups={
+        "vendor/bin/system_dlkm_modprobe.sh": blob_fixup().regex_replace(
+            r"\$\{dir\}/\*/", "${dir}/"),
+    },
 )
 
 if __name__ == '__main__':

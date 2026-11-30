@@ -78,3 +78,25 @@ on post-fs-data
     mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
     mkdir /data/vendor/audio 0770 audio audio
     mkdir /data/vendor/audio_dsp 0770 media media
+
+# Load system modules before vendor modules after logical partitions mount.
+on post-fs
+    exec_start gki.modprobe
+    start vendor.modprobe
+    wait_for_prop vendor.all.modules.ready 1
+
+service gki.modprobe /vendor/bin/system_dlkm_modprobe.sh
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+    seclabel u:r:vendor_modprobe:s0
+
+service vendor.modprobe /vendor/bin/vendor_modprobe.sh
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+    seclabel u:r:vendor_modprobe:s0
