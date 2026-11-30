@@ -8,3 +8,24 @@ soong_namespace {
         "hardware/motorola",
     ],
 }
+
+install_symlink {
+    name: "sm8635_kiwi_WCNSS_prc_cfg_ini_symlink",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/kiwi_v2/WCNSS_prc_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/kiwi_v2/WCNSS_prc_cfg.ini",
+}
+
+install_symlink {
+    name: "sm8635_kiwi_WCNSS_qcom_cfg_ini_symlink",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/kiwi_v2/WCNSS_qcom_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/kiwi_v2/WCNSS_qcom_cfg.ini",
+}
+
+install_symlink {
+    name: "sm8635_kiwi_wlan_mac_bin_symlink",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/kiwi_v2/wlan_mac.bin",
+    symlink_target: "/mnt/vendor/persist/kiwi_v2/wlan_mac.bin",
+}

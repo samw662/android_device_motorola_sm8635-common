@@ -16,6 +16,9 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 PRODUCT_PACKAGES += \
     init.sm8635.rc \
+    sm8635_kiwi_WCNSS_prc_cfg_ini_symlink \
+    sm8635_kiwi_WCNSS_qcom_cfg_ini_symlink \
+    sm8635_kiwi_wlan_mac_bin_symlink \
     update_engine \
     update_engine_sideload \
     update_verifier
