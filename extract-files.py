@@ -35,6 +35,8 @@ module = ExtractUtilsModule(
         ): stock_audio_lib,
     },
     blob_fixups={
+        'vendor/lib64/libqcodec2_core.so': blob_fixup()
+            .add_needed('libcodec2_shim.so'),
         "vendor/bin/system_dlkm_modprobe.sh": blob_fixup().regex_replace(
             r"\$\{dir\}/\*/", "${dir}/"),
     },
