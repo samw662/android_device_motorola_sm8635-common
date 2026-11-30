@@ -1,0 +1,6 @@
+# Stock Qualcomm audio DSP and AGM device permissions.
+/dev/adsprpc-smd          0664   system   system
+/dev/adsprpc-smd-secure   0644   system   system
+/dev/msm_audio_ion        0660   system   audio
+/dev/msm_audio_ion_cma    0660   system   audio
+/dev/dma_heap/qcom,system 0444   system   system

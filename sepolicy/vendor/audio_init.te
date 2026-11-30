@@ -1,0 +1,6 @@
+# Apply stock media:audio ownership to the audio state nodes before HAL startup.
+allow vendor_init { vendor_sysfs_sndcard vendor_sysfs_agm }:file setattr;
+
+# The audio RPC listener links the stock FastRPC client, which looks up IDspService.
+hwbinder_use(vendor_audioadsprpcd)
+hal_client_domain(vendor_audioadsprpcd, vendor_hal_dspmanager)

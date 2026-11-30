@@ -20,6 +20,21 @@ vendor/bin/init.qti.kernel.sh
 vendor/bin/system_dlkm_modprobe.sh
 vendor/bin/vendor_modprobe.sh
 
+# Qualcomm audio DSP RPC and service registry
+vendor/bin/dspservice
+vendor/bin/pd-mapper
+vendor/etc/init/vendor.qti.hardware.dsp@1.0-service.rc
+vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy
+vendor/lib64/libadsp_default_listener.so
+vendor/lib64/libadsprpc.so
+vendor/lib64/libpdmapper.so
+vendor/lib64/libpdnotifier.so
+vendor/lib64/libqmi_cci.so
+vendor/lib64/libqmi_common_so.so
+vendor/lib64/libqmi_csi.so
+vendor/lib64/libqmi_encdec.so
+vendor/lib64/vendor.qti.hardware.dsp@1.0.so
+
 # Qualcomm Bluetooth audio registrations through bt_audio_pre_init
 vendor/lib64/android.hardware.bluetooth.audio-V3-ndk.so;MODULE_SUFFIX=_stock
 vendor/lib64/btaudio_offload_if.so
@@ -45,6 +60,23 @@ vendor/lib64/libcapiv2uvvendor.so
 vendor/lib64/liblistensoundmodel2vendor.so
 vendor/lib64/libtensorflowlite_c.so;MODULE_SUFFIX=_stock
 vendor/lib64/libvui_dmgr_client.so
+
+# Dolby audio effects and sound management
+vendor/bin/hw/vendor.dolby.dms.service
+vendor/etc/init/dms-service.rc
+vendor/etc/vintf/manifest/dms-service.xml
+vendor/lib64/libdapparamstorage.so
+vendor/lib64/libdlbdsservice.so
+vendor/lib64/libdlbpreg.so
+vendor/lib64/libdmshal.so
+vendor/lib64/libspatializerparamstorage.so
+vendor/lib64/soundfx/libdlbvol.so
+vendor/lib64/soundfx/libswdap.so
+vendor/lib64/soundfx/libswgamedap.so
+vendor/lib64/soundfx/libswspatializer.so
+vendor/lib64/vendor.dolby.dms-V1-ndk.so
+vendor/lib64/vendor.dolby.hardware.dms@2.0.so
+vendor/lib64/vendor.dolby.hardware.dms@2.1.so
 
 # Adreno graphics userspace (CTWO stock vendor)
 vendor/lib64/egl/eglSubDriverAndroid.so

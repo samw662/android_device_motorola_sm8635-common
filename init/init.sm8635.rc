@@ -68,6 +68,13 @@ on early-init
     chown root system /dev/kmsg
     chmod 0620 /dev/kmsg
 
+# Mount persist and firmware before the late userdata mount.
+on fs
+    mount_all /vendor/etc/fstab.qcom --early
+
+on late-fs
+    mount_all /vendor/etc/fstab.qcom --late
+
 on post-fs-data
     mkdir /data/vendor/misc 01771 system system
     mkdir /data/vendor/display 0770 system graphics
@@ -78,6 +85,21 @@ on post-fs-data
     mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
     mkdir /data/vendor/audio 0770 audio audio
     mkdir /data/vendor/audio_dsp 0770 media media
+    mkdir /data/vendor/audio/acdbdata 0770 media audio
+    mkdir /data/vendor/audio/acdbdata/delta 0770 media audio
+    mkdir /data/vendor/audio/audio_feature_stats 0770 audio audio
+    mkdir /data/vendor/audio/memlog 0770 audio audio
+
+# The module loaders have run and the firmware partitions are mounted.
+on early-boot
+    chown media audio /sys/kernel/snd_card/card_state
+    chown media audio /sys/kernel/aud_dev/state
+    start vendor.pd_mapper
+
+service vendor.pd_mapper /vendor/bin/pd-mapper
+    class core
+    user system
+    group system
 
 # Load system modules before vendor modules after logical partitions mount.
 on post-fs
