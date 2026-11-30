@@ -33,6 +33,8 @@ include device/motorola/sm8635-common/KernelModules.mk
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE += bootconfig
+# KGSL firmware is available on the modem firmware partition and in vendor.
+BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware_mnt/image,/vendor/firmware
 BOARD_BOOTCONFIG += \
     androidboot.hardware=qcom \
     androidboot.memcg=1 \
@@ -110,6 +112,9 @@ TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 include hardware/motorola/sepolicy/qti/SEPolicy.mk
 include device/lineage/sepolicy/common/sepolicy.mk
+
+# Shared graphics driver selection.
+TARGET_VENDOR_PROP += device/motorola/sm8635-common/vendor.prop
 
 # Generated proprietary board configuration
 include vendor/motorola/sm8635-common/BoardConfigVendor.mk

@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Select the proprietary Adreno driver family.
+ro.hardware.egl=adreno
+ro.hardware.vulkan=adreno
