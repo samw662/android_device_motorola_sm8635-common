@@ -15,6 +15,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 PRODUCT_PACKAGES += \
+    android.hardware.boot-service.qti \
+    android.hardware.boot-service.qti.recovery \
     init.sm8635.rc \
     sm8635_kiwi_WCNSS_prc_cfg_ini_symlink \
     sm8635_kiwi_WCNSS_qcom_cfg_ini_symlink \
@@ -26,6 +28,7 @@ PRODUCT_PACKAGES += \
 # Common source namespaces; provider-specific namespaces are added with their HALs.
 PRODUCT_SOONG_NAMESPACES += \
     device/motorola/sm8635-common \
+    hardware/qcom-caf/bootctrl \
     hardware/motorola
 
 # Basic hardware features present in the stock product.
