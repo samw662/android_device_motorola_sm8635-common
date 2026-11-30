@@ -15,9 +15,15 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 PRODUCT_PACKAGES += \
+    android.hardware.graphics.mapper@4.0-impl-qti-display \
+    vendor.qti.hardware.display.allocator-service \
+    vendor.qti.hardware.display.composer-service \
+    vendor.qti.hardware.display.demura-service \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery \
     init.sm8635.rc \
+    init.qti.display_boot.rc \
+    init.qti.display_boot.sh \
     toolbox_vendor \
     sm8635_kiwi_WCNSS_prc_cfg_ini_symlink \
     sm8635_kiwi_WCNSS_qcom_cfg_ini_symlink \
@@ -26,10 +32,16 @@ PRODUCT_PACKAGES += \
     update_engine_sideload \
     update_verifier
 
+# Qualcomm display sources use DRM and the gralloc 4 mapper.
+$(call soong_config_set_bool,qtidisplay,drmpp,true)
+$(call soong_config_set_bool,qtidisplay,gralloc4,true)
+$(call soong_config_set_bool,qtidisplay,default,true)
+
 # Common source namespaces; provider-specific namespaces are added with their HALs.
 PRODUCT_SOONG_NAMESPACES += \
     device/motorola/sm8635-common \
     hardware/qcom-caf/bootctrl \
+    hardware/qcom-caf/sm8650 \
     hardware/motorola
 
 # Basic hardware features present in the stock product.

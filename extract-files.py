@@ -10,6 +10,8 @@ from extract_utils.fixups_blob import blob_fixup
 namespace_imports = [
     'device/motorola/sm8635-common',
     'hardware/motorola',
+    'hardware/qcom-caf/sm8650',
+    'vendor/qcom/opensource/commonsys-intf/display',
 ]
 
 module = ExtractUtilsModule(
