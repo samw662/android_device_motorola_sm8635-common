@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CTWO shipped at API 34; providers supply their own VINTF fragments. -->
+<manifest version="1.0" type="device" target-level="8" />
