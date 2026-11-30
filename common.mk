@@ -43,6 +43,9 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
 
+# PAL client used by the Qualcomm audio Codec2 hardware components.
+PRODUCT_PACKAGES += libpalclient
+
 # Generic first-stage ramdisk and emulated storage requirements.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
