@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Stock CTWO vendor passwd IDs used by Qualcomm and Motorola services.
+# Identity declarations do not install or enable those services.
+
+[AID_VENDOR_QTI_DIAG]
+value: 2901
+
+[AID_VENDOR_QDSS]
+value: 2902
+
+[AID_VENDOR_RFS]
+value: 2903
+
+[AID_VENDOR_RFS_SHARED]
+value: 2904
+
+[AID_VENDOR_ADPL_ODL]
+value: 2905
+
+[AID_VENDOR_QRTR]
+value: 2906
+
+[AID_VENDOR_THERMAL]
+value: 2907
+
+[AID_VENDOR_FASTRPC]
+value: 2908
+
+[AID_VENDOR_QTR]
+value: 2909
+
+[AID_VENDOR_SSGTZD]
+value: 2912
+
+[AID_VENDOR_THALES_STRONGBOX]
+value: 2913
+
+[AID_VENDOR_THALES_WEAVER]
+value: 2916
+
+[AID_VENDOR_PWRIC]
+value: 5101
+
+[AID_VENDOR_TCMD]
+value: 5104
+
+[AID_VENDOR_DBVC]
+value: 5114
+
+[AID_VENDOR_DTV]
+value: 5119
+
+[AID_VENDOR_MOD]
+value: 5120
+
+[AID_VENDOR_PROD_PERSIST]
+value: 5121

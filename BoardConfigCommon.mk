@@ -71,6 +71,9 @@ BOARD_AVB_VBMETA_SYSTEM_KEY_PATH ?= $(BOARD_AVB_KEY_PATH)
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM ?= $(BOARD_AVB_ALGORITHM)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
+# Vendor identities for init and generated passwd/group files.
+TARGET_FS_CONFIG_GEN += device/motorola/sm8635-common/config.fs
+
 # Filesystems: stock read-only logical partitions use EROFS.
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
