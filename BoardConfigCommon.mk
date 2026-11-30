@@ -15,6 +15,13 @@ TARGET_NO_BOOTLOADER := true
 TARGET_BOARD_PLATFORM := pineapple
 BOARD_USES_QCOM_HARDWARE := true
 
+# Pineapple audio uses in-process HIDL PAL and AGM.
+AUDIO_FEATURE_ENABLED_AGM_HIDL := true
+AUDIO_FEATURE_ENABLED_PAL_HIDL := true
+AUDIO_FEATURE_ENABLED_LSM_HIDL := false
+BOARD_SUPPORTS_OPENSOURCE_STHAL := true
+BOARD_SUPPORTS_SOUND_TRIGGER := true
+
 # Independently built kernel and matching module artifacts.
 TARGET_KERNEL_SOURCE := kernel/motorola/sm8635
 # Lineage requires a configuration when the kernel source exists, even when

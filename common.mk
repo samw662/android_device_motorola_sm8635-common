@@ -6,6 +6,38 @@
 # Shared Qualcomm definitions and firmware filesystem links.
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
+# Source audio service, Pineapple primary HAL and its dynamically loaded modules.
+PRODUCT_PACKAGES += \
+    android.hardware.audio.service \
+    android.hardware.audio@7.1-impl \
+    android.hardware.audio.effect@7.0-impl \
+    android.hardware.soundtrigger@2.3-impl \
+    audio.primary.pineapple \
+    audio.r_submix.default \
+    audio.usb.default \
+    audioadsprpcd \
+    libagm_compress_plugin \
+    libagm_mixer_plugin \
+    libagm_pcm_plugin \
+    libaudiochargerlistener \
+    libbundlewrapper \
+    libcustomva_intf \
+    libdownmix \
+    libdynproc \
+    libeffectproxy \
+    libhotword_intf \
+    libldnhncr \
+    libqcompostprocbundle \
+    libqcomvisualizer \
+    libqcomvoiceprocessing \
+    libreverbwrapper \
+    libvisualizer \
+    sound_trigger.primary.pineapple \
+    vendor_dsp_mountpoint \
+    vendor_firmware_mnt_mountpoint
+
+$(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
+
 # Generic first-stage ramdisk and emulated storage requirements.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
