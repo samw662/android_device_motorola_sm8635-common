@@ -1,0 +1,22 @@
+hal_attribute(moto_panel)
+
+type hal_moto_panel_default, domain;
+type hal_moto_panel_default_exec, exec_type, vendor_file_type, file_type;
+type hal_moto_panel_aidl_service, hal_service_type, protected_service, service_manager_type;
+
+init_daemon_domain(hal_moto_panel_default)
+hal_server_domain(hal_moto_panel_default, hal_moto_panel)
+binder_use(hal_moto_panel_default)
+hal_attribute_service(hal_moto_panel, hal_moto_panel_aidl_service)
+
+hal_client_domain(surfaceflinger, hal_moto_panel)
+hal_client_domain(hal_fingerprint_default, hal_moto_panel)
+binder_call(hal_moto_panel_client, hal_moto_panel_server)
+# IDisplayPanel can call back through IVideoCallback.
+binder_call(hal_moto_panel_server, hal_moto_panel_client)
+
+# The stock backend opens card0 and reads the chosen panel name.
+allow hal_moto_panel_default graphics_device:dir search;
+allow hal_moto_panel_default graphics_device:chr_file { open read write ioctl };
+allow hal_moto_panel_default sysfs_dt_chosen:dir search;
+allow hal_moto_panel_default sysfs_dt_chosen:file { open read };

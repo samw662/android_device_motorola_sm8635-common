@@ -112,6 +112,7 @@ TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 include hardware/motorola/sepolicy/qti/SEPolicy.mk
 include device/lineage/sepolicy/common/sepolicy.mk
+BOARD_VENDOR_SEPOLICY_DIRS += device/motorola/sm8635-common/sepolicy/vendor
 
 # Shared graphics driver selection.
 TARGET_VENDOR_PROP += device/motorola/sm8635-common/vendor.prop
