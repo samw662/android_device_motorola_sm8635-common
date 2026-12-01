@@ -109,6 +109,26 @@ service vendor.pd_mapper /vendor/bin/pd-mapper
     user system
     group system
 
+# Stock Peripheral Manager and dependent proxy share the vendor Binder service.
+service vendor.per_mgr /vendor/bin/pm-service
+    class core
+    user system
+    group system
+    ioprio rt 4
+
+service vendor.per_proxy /vendor/bin/pm-proxy
+    class core
+    user system
+    group system
+    disabled
+
+on property:init.svc.vendor.per_mgr=running
+    start vendor.per_proxy
+
+on property:sys.shutdown.requested=*
+    write /sys/kernel/qcom_rproc/shutdown_in_progress 1
+    stop vendor.per_proxy
+
 # Load system modules before vendor modules after logical partitions mount.
 on post-fs
     exec_start gki.modprobe

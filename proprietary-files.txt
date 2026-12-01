@@ -67,6 +67,13 @@ vendor/lib64/libqmi_csi.so
 vendor/lib64/libqmi_encdec.so
 vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
+# Shared Qualcomm peripheral IPC; QMI and QRTR libraries are owned above and below.
+vendor/bin/pm-proxy
+vendor/bin/pm-service
+vendor/lib64/libmdmdetect.so
+vendor/lib64/libperipheral_client.so
+vendor/lib64/libqsocket.so
+
 # Qualcomm Bluetooth audio registrations through bt_audio_pre_init
 vendor/lib64/android.hardware.bluetooth.audio-V3-ndk.so;MODULE_SUFFIX=_stock
 vendor/lib64/btaudio_offload_if.so

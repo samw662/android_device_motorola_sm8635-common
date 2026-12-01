@@ -1,3 +1,6 @@
+# Stock Peripheral Manager remoteproc handles.
+/dev/remoteproc*          0640   system   system
+
 # Stock TEE client nodes used by OEMCrypto and the shared QSEE transport.
 /dev/membuf              0664   system   system
 /dev/qseecom             0660   system   drmrpc
