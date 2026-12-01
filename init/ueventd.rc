@@ -1,3 +1,9 @@
+# Stock TEE client nodes used by OEMCrypto and the shared QSEE transport.
+/dev/membuf              0664   system   system
+/dev/qseecom             0660   system   drmrpc
+/dev/qce                 0660   system   drmrpc
+/dev/smcinvoke           0660   system   drmrpc
+
 # Stock Qualcomm audio DSP and AGM device permissions.
 /dev/adsprpc-smd          0664   system   system
 /dev/adsprpc-smd-secure   0644   system   system

@@ -15,6 +15,13 @@ vendor/lib64/libminkdescriptor.so
 vendor/lib64/libqcbor.so
 vendor/lib64/vendor.qti.hardware.qseecom-V1-ndk.so
 
+# Widevine AIDL provider, including its init, VINTF and private crypto library.
+# The widevine TA is supplied by CTWO's modem image at firmware_mnt/image.
+vendor/apex/com.google.android.widevine.nonupdatable.apex
+vendor/lib64/libcpion.so
+vendor/lib64/liboemcrypto.so
+vendor/lib64/libtrustedapploader.so
+
 # Qualcomm DLKM startup scripts (CTWO stock vendor).
 vendor/bin/init.qti.kernel.sh
 vendor/bin/system_dlkm_modprobe.sh

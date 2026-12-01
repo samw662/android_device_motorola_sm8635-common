@@ -6,6 +6,11 @@
 # Shared Qualcomm definitions and firmware filesystem links.
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
+# Widevine uses the stock vendor APEX and inherited OEMCrypto linker export.
+# ClearKey owns only the AOSP software DRM instance.
+PRODUCT_PACKAGES += \
+    android.hardware.drm-service.clearkey
+
 # Source audio service, Pineapple primary HAL and its dynamically loaded modules.
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
