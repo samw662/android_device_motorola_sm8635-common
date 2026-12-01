@@ -410,6 +410,12 @@ vendor/lib64/libcdsprpc.so
 vendor/lib64/vendor.qti.hardware.vpp@1.1.so
 vendor/lib64/vendor.qti.hardware.vpp@1.2.so
 
+# HTP host libraries loaded by the existing camera QNN and SNPE clients
+vendor/lib64/libQnnHtpPrepare.so
+vendor/lib64/libQnnHtpV73Stub.so
+vendor/lib64/libSnpeHtpPrepare.so
+vendor/lib64/libSnpeHtpV73Stub.so
+
 # Camera performance client ABI; performance service integration is separate
 vendor/lib64/libqti-perfd-client.so
 vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so
