@@ -122,6 +122,10 @@ include device/qcom/sepolicy_vndr/SEPolicy.mk
 include hardware/motorola/sepolicy/qti/SEPolicy.mk
 include device/lineage/sepolicy/common/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += device/motorola/sm8635-common/sepolicy/vendor
+# Debug variants inherit Qualcomm's Diag domain and contexts.
+ifeq ($(TARGET_BUILD_VARIANT),user)
+BOARD_VENDOR_SEPOLICY_DIRS += device/motorola/sm8635-common/sepolicy/vendor_user
+endif
 
 # Shared graphics driver selection.
 TARGET_VENDOR_PROP += device/motorola/sm8635-common/vendor.prop

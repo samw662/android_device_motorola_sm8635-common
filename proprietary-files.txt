@@ -67,10 +67,12 @@ vendor/lib64/libqmi_csi.so
 vendor/lib64/libqmi_encdec.so
 vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
-# Modem remote storage and filesystem services.
+# Modem remote storage, subsystem recovery and QRTR Diag transport.
+vendor/bin/diag-router
 vendor/bin/rmt_storage
 vendor/bin/ssr_setup
 vendor/bin/tftp_server
+vendor/lib64/vendor.qti.diaghal@1.0.so
 
 # Shared Qualcomm peripheral IPC; QMI and QRTR libraries are owned above and below.
 vendor/bin/pm-proxy

@@ -98,6 +98,7 @@ on early-boot
     chown media audio /sys/kernel/snd_card/card_state
     chown media audio /sys/kernel/aud_dev/state
     start vendor.pd_mapper
+    start vendor.diag-router
 
 # The stock camera provider writes its PID to this cpuset.
     mkdir /dev/cpuset/camera-daemon
@@ -132,12 +133,33 @@ on property:sys.shutdown.requested=*
     write /sys/kernel/qcom_rproc/shutdown_in_progress 1
     stop vendor.per_proxy
 
+# Stock remote storage services create their own persistent RFS hierarchy.
+# No factory data is copied or initialized by device init.
+service vendor.rmt_storage /vendor/bin/rmt_storage
+    class core
+    user root
+    shutdown critical
+    ioprio rt 0
+
+service vendor.tftp_server /vendor/bin/tftp_server
+    class core
+    user root
+    ioprio rt 4
+
 service vendor.ssr_setup /vendor/bin/ssr_setup
     oneshot
     disabled
 
 on property:persist.vendor.ssr.restart_level=*
     start vendor.ssr_setup
+
+# Internal QRTR transport only; no USB diagnostic functions or capture tools.
+service vendor.diag-router /vendor/bin/diag-router
+    class hal
+    user system
+    group system
+    capabilities KILL
+    disabled
 
 # Load system modules before vendor modules after logical partitions mount.
 on post-fs
