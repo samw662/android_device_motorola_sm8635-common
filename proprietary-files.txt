@@ -69,6 +69,7 @@ vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
 # Modem remote storage and filesystem services.
 vendor/bin/rmt_storage
+vendor/bin/ssr_setup
 vendor/bin/tftp_server
 
 # Shared Qualcomm peripheral IPC; QMI and QRTR libraries are owned above and below.

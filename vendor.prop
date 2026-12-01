@@ -9,3 +9,6 @@ ro.hardware.vulkan=adreno
 vendor.audio.feature.a2dp_offload.enable=true
 vendor.audio.feature.hfp.enable=true
 ro.bluetooth.a2dp_offload.supported=true
+
+# Stock subsystem recovery policy.
+persist.vendor.ssr.restart_level=ALL_ENABLE

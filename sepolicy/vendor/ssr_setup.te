@@ -1,0 +1,2 @@
+# Stock ssr_setup publishes the SSR panic/dump policy result.
+set_prop(vendor_ssr_setup, vendor_ssr_prop)

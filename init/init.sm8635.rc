@@ -132,6 +132,13 @@ on property:sys.shutdown.requested=*
     write /sys/kernel/qcom_rproc/shutdown_in_progress 1
     stop vendor.per_proxy
 
+service vendor.ssr_setup /vendor/bin/ssr_setup
+    oneshot
+    disabled
+
+on property:persist.vendor.ssr.restart_level=*
+    start vendor.ssr_setup
+
 # Load system modules before vendor modules after logical partitions mount.
 on post-fs
     exec_start gki.modprobe
