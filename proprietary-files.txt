@@ -416,6 +416,15 @@ vendor/lib64/libQnnHtpV73Stub.so
 vendor/lib64/libSnpeHtpPrepare.so
 vendor/lib64/libSnpeHtpV73Stub.so
 
+# CDSP payloads and their Hexagon dependencies at the stock FastRPC search path
+vendor/lib64/rfs/dsp/libbitml_nsp_73nb_skel.so
+vendor/lib64/rfs/dsp/libbitml_nsp_75na_skel.so
+vendor/lib64/rfs/dsp/libdspCV_skel.so
+vendor/lib64/rfs/dsp/libfastcvadsp.so
+vendor/lib64/rfs/dsp/libfastcvdsp_skel.so
+vendor/lib64/rfs/dsp/libqsegnetengine_dsp_skel.so
+vendor/lib64/rfs/dsp/libscveT2T_skel.so
+
 # Camera performance client ABI; performance service integration is separate
 vendor/lib64/libqti-perfd-client.so
 vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so
