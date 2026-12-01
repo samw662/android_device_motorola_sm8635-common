@@ -30,4 +30,9 @@
         <transport>hwbinder</transport>
         <fqname>@1.2::IComponentStore/default</fqname>
     </hal>
+    <hal format="aidl">
+        <name>android.hardware.drm</name>
+        <version>1</version>
+        <fqname>IDrmFactory/wfdhdcp</fqname>
+    </hal>
 </manifest>

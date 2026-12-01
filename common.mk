@@ -11,6 +11,9 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
+# Dynamically loaded by the stock TSA HDCP backend.
+PRODUCT_PACKAGES += libqdutils
+
 # Source audio service, Pineapple primary HAL and its dynamically loaded modules.
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \

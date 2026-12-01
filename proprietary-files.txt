@@ -22,6 +22,29 @@ vendor/lib64/libcpion.so
 vendor/lib64/liboemcrypto.so
 vendor/lib64/libtrustedapploader.so
 
+# Qualcomm WFD content protection and its TSA HDCP backend.
+# Signed HDCP trusted applications remain on CTWO's modem partition.
+vendor/bin/tsa_hdcp_service
+vendor/bin/wfdhdcphalservice
+vendor/bin/wfdvndservice
+vendor/etc/ArmHDCP_QTI_Android.cfg
+vendor/etc/DxHDCP.cfg
+vendor/etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc
+vendor/etc/init/vendor.tsa.hdcp-IHDCPInterface.rc
+vendor/etc/init/wfdvndservice.rc
+vendor/etc/seccomp_policy/wfdhdcphalservice.policy
+vendor/etc/seccomp_policy/wfdvndservice.policy
+vendor/lib64/aidl_hdcp_interface-V1-ndk.so
+vendor/lib64/libDxHdcp.so
+vendor/lib64/libDxHdcp_ext.so
+vendor/lib64/libmm-hdcpmgr.so
+vendor/lib64/libmmosal_vendor.so
+vendor/lib64/libwfdcommonutils_proprietary.so
+vendor/lib64/libwfddisplayconfig_vendor.so
+vendor/lib64/libwfdhdcpcp.so
+vendor/lib64/libwfdhdcpservice_proprietary.so
+vendor/lib64/libwfdutils_proprietary.so
+
 # Qualcomm DLKM startup scripts (CTWO stock vendor).
 vendor/bin/init.qti.kernel.sh
 vendor/bin/system_dlkm_modprobe.sh
