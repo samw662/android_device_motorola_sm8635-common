@@ -51,8 +51,10 @@ vendor/bin/system_dlkm_modprobe.sh
 vendor/bin/vendor_modprobe.sh
 
 # Qualcomm audio DSP RPC and service registry
+vendor/bin/adsprpcd
 vendor/bin/dspservice
 vendor/bin/pd-mapper
+vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc
 vendor/etc/init/vendor.qti.hardware.dsp@1.0-service.rc
 vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy
 vendor/lib64/libadsp_default_listener.so
