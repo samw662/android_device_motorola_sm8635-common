@@ -1,0 +1,2 @@
+# MPSS reads golden files through the stock read-only FSG mount.
+r_dir_file(vendor_rfs_access, fsg_file)

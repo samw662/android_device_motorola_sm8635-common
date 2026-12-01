@@ -124,3 +124,8 @@ PRODUCT_COPY_FILES += \
 
 # Generated proprietary product configuration.
 $(call inherit-product, vendor/motorola/sm8635-common/sm8635-common-vendor.mk)
+
+# Complete the inherited MPSS RFS links with stock FSG lookup paths.
+PRODUCT_PACKAGES += \
+    sm8635_rfs_msm_mpss_readonly_fsg_symlink \
+    sm8635_rfs_msm_mpss_readonly_vendor_fsg_symlink

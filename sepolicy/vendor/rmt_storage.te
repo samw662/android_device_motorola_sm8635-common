@@ -1,0 +1,6 @@
+# Stock Motorola remote-storage accesses; keep the inherited modem/EFS domain.
+r_dir_file(vendor_rmt_storage, fsg_file)
+allow vendor_rmt_storage vendor_persist_mdm_file:dir rw_dir_perms;
+allow vendor_rmt_storage vendor_persist_mdm_file:file create_file_perms;
+allow vendor_rmt_storage vendor_persist_rfs_file:dir rw_dir_perms;
+allow vendor_rmt_storage vendor_persist_rfs_file:file create_file_perms;
