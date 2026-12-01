@@ -35,6 +35,12 @@ module = ExtractUtilsModule(
         ): stock_audio_lib,
     },
     blob_fixups={
+        (
+            'vendor/lib64/c2.dolby.client.so',
+            'vendor/lib64/c2.dolby.hevc.dec.so',
+            'vendor/lib64/c2.dolby.hevc.sec.dec.so',
+        ): blob_fixup()
+            .add_needed('libcodec2_shim.so'),
         'vendor/lib64/libqcodec2_core.so': blob_fixup()
             .add_needed('libcodec2_shim.so'),
         "vendor/bin/system_dlkm_modprobe.sh": blob_fixup().regex_replace(
