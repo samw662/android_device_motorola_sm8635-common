@@ -16,6 +16,7 @@ namespace_imports = [
     'hardware/motorola',
     'hardware/qcom-caf/sm8650',
     'vendor/qcom/opensource/commonsys-intf/display',
+    'vendor/qcom/opensource/dataservices',
 ]
 
 

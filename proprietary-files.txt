@@ -336,6 +336,25 @@ system_ext/priv-app/ims/ims.apk
 
 # IWLAN framework client; QCRIL already owns the slot-specific AIDL services.
 vendor/app/IWlanService/IWlanService.apk
+vendor/app/CneApp/CneApp.apk
+vendor/lib64/libCneAppJni.so
+
+# DPM vendor services and their platform-signed telephony client.
+system_ext/etc/permissions/com.qti.dpmframework.xml
+system_ext/etc/permissions/dpmapi.xml
+system_ext/framework/com.qti.dpmframework.jar
+system_ext/framework/dpmapi.jar
+system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk
+vendor/bin/dpmQmiMgr
+vendor/bin/vendor.dpmd
+vendor/etc/dpm_vndr/vendor.dpm.conf
+vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so
+vendor/lib64/libdpmqmihal.so
+vendor/lib64/vendor.libdpmctmgr.so
+vendor/lib64/vendor.libdpmfdmgr.so
+vendor/lib64/vendor.libdpmframework.so
+vendor/lib64/vendor.libdpmtcm.so
+vendor/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so
 
 # CND publishes the Data Factory and MWQEM services used by the IMS/IWLAN clients.
 vendor/bin/cnd
@@ -379,6 +398,21 @@ vendor/lib64/libshsc.so
 vendor/lib64/libwms.so
 vendor/lib64/libwqe.so
 vendor/lib64/vendor.qti.hardware.mwqemadapteraidlservice-V1-ndk.so
+
+# IPA configuration and Qualcomm RMNET transport. IPACM and librmnetctl are source-built.
+vendor/bin/adpl
+vendor/bin/ipacm-diag
+vendor/bin/nicmd
+vendor/bin/qmipriod
+vendor/bin/qti
+vendor/bin/shsusrd
+vendor/etc/IPACM_Filter_cfg.xml
+vendor/etc/IPACM_cfg.xml
+vendor/lib64/libnicm_internal.so
+vendor/lib64/libnicm_modemproxy.so
+vendor/lib64/libnicm_netlink.so
+vendor/lib64/libnicm_recovery.so
+vendor/lib64/libqcmaputils.so
 
 # Qualcomm Bluetooth audio registrations through bt_audio_pre_init
 vendor/lib64/android.hardware.bluetooth.audio-V3-ndk.so;MODULE_SUFFIX=_stock
