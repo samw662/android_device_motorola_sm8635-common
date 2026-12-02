@@ -586,6 +586,10 @@ vendor/lib64/rfs/dsp/libfastcvdsp_skel.so
 vendor/lib64/rfs/dsp/libqsegnetengine_dsp_skel.so
 vendor/lib64/rfs/dsp/libscveT2T_skel.so
 
+# Stock EVA depth payloads; the CDSP provider for ubwcdma_dynlib.so remains unverified.
+vendor/lib64/rfs/dsp/libdpp_engine_skel.so
+vendor/lib64/rfs/dsp/libworker_pool.so
+
 # Camera performance client ABI; performance service integration is separate
 vendor/lib64/libqti-perfd-client.so
 vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so
