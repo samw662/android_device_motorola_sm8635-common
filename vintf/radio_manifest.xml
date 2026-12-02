@@ -123,6 +123,12 @@
         <fqname>IDataConnection/slot2</fqname>
     </hal>
     <hal format="aidl">
+        <name>vendor.qti.hardware.data.connectionfactory</name>
+        <version>1</version>
+        <fqname>IFactory/slot0</fqname>
+        <fqname>IFactory/slot1</fqname>
+    </hal>
+    <hal format="aidl">
         <name>vendor.qti.hardware.data.iwlandata</name>
         <version>1</version>
         <fqname>IIWlan/slot1</fqname>

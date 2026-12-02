@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs-data
+    mkdir /data/vendor/dpm_vndr 0771 system system
+
+service dpmQmiMgr /vendor/bin/dpmQmiMgr
+    interface com.qualcomm.qti.dpm.api@1.0::IdpmQmi dpmQmiService
+    class hal
+    user system
+    group system
+    disabled
+
+service vendor.dpmd /vendor/bin/vendor.dpmd
+    class late_start
+    group system readproc inet radio wakelock vendor_qti_diag
+    disabled
+
+on property:persist.vendor.dpm.vndr.halservice.enable=1
+    start dpmQmiMgr
+
+on property:persist.vendor.dpm.vndr.halservice.enable=0
+    stop dpmQmiMgr
+
+on property:persist.vendor.dpm.vndr.feature=*
+    start vendor.dpmd
+
+on property:persist.vendor.dpm.vndr.feature=0
+    stop vendor.dpmd
