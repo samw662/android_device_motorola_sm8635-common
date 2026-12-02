@@ -23,6 +23,10 @@ def stock_audio_lib(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_stock' if partition == 'vendor' else None
 
 
+def ims_system_ext_lib(lib: str, partition: str):
+    return f'{lib}_system_ext' if partition == 'system_ext' else None
+
+
 def fix_component_store_allocation(
     _ctx, _file, file_path, offset, stock_hash, fixed_hash, **_kwargs
 ):
@@ -70,6 +74,11 @@ module = ExtractUtilsModule(
     namespace_imports=namespace_imports,
     lib_fixups={
         **lib_fixups,
+        (
+            'vendor.qti.diaghal@1.0',
+            'vendor.qti.imsrtpservice@3.0',
+            'vendor.qti.imsrtpservice@3.1',
+        ): ims_system_ext_lib,
         (
             'android.hardware.bluetooth.audio-V3-ndk',
             'libtensorflowlite_c',

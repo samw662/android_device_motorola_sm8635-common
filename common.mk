@@ -99,7 +99,10 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Privileged permissions for the Qualcomm Radio clients.
 PRODUCT_COPY_FILES += \
-    device/motorola/sm8635-common/configs/permissions/privapp-permissions-qti-radio.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-qti-radio.xml
+    device/motorola/sm8635-common/configs/permissions/privapp-permissions-qti-radio.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-qti-radio.xml \
+    device/motorola/sm8635-common/configs/permissions/qti-ims-uce-libraries.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/qti-ims-uce-libraries.xml
+
+PRODUCT_PACKAGES += Sm8635ImsTelephonyOverlay
 
 # Basic hardware features present in the stock product.
 PRODUCT_COPY_FILES += \
@@ -107,6 +110,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
