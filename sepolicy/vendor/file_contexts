@@ -2,3 +2,4 @@
 /vendor/bin/hw/vendor\.dolby\.dms\.service u:object_r:hal_aidl_dms_default_exec:s0
 /data/vendor/dolby(/.*)? u:object_r:vendor_dolby_file:s0
 /vendor/bin/hw/dolbycodec2    u:object_r:mediacodec_exec:s0
+/vendor/bin/init\.qcril\.mbn\.sh u:object_r:vendor_qti_init_shell_exec:s0

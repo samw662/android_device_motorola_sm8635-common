@@ -73,6 +73,8 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery \
     init.sm8635.rc \
+    init.qcril.rc \
+    init.qcril.mbn.sh \
     init.qti.display_boot.rc \
     init.qti.display_boot.sh \
     toolbox_vendor \

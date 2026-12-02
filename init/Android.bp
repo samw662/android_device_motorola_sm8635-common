@@ -7,3 +7,16 @@ prebuilt_etc {
     sub_dir: "init",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "init.qcril.rc",
+    src: "init.qcril.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.qcril.mbn.sh",
+    src: "init.qcril.mbn.sh",
+    vendor: true,
+}

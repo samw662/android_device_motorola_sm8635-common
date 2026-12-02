@@ -1,0 +1,41 @@
+# Stock QCRIL startup resources. CTWO init selects the active slots.
+on post-fs-data
+    mkdir /data/vendor/radio 0770 system radio
+    mkdir /data/vendor/modem_config 0570 radio root
+    write /data/vendor/radio/cutbackOpt disabled
+    chmod 0644 /data/vendor/radio/cutbackOpt
+    chown radio /data/vendor/radio/cutbackOpt
+
+on early-boot
+    mkdir /dev/socket/qcrild 0750 radio radio
+
+on boot && property:ro.baseband=msm
+    start vendor.qcril-mbn
+
+service vendor.qcril-mbn /vendor/bin/init.qcril.mbn.sh
+    class core
+    user root
+    group root
+    disabled
+    oneshot
+
+service vendor.qcrild /vendor/bin/hw/qcrilNrd
+    class main
+    user radio
+    disabled
+    socket cutback stream 660 audioserver radio
+    group radio cache inet misc audio log readproc wakelock vendor_qti_diag vendor_ssgtzd wifi diag input vendor_thermal
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+
+service vendor.qcrild2 /vendor/bin/hw/qcrilNrd -c 2
+    class main
+    user radio
+    disabled
+    group radio cache inet misc audio log readproc wakelock vendor_qti_diag vendor_ssgtzd vendor_thermal
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+
+on property:persist.vendor.camera.mot.cutbackOpt=enabled
+   write /data/vendor/radio/cutbackOpt enabled
+
+on property:persist.vendor.camera.mot.cutbackOpt=disabled
+   write /data/vendor/radio/cutbackOpt disabled
