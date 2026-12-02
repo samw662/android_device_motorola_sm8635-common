@@ -1,0 +1,2 @@
+# Stock QCRIL opens the Motorola cutback socket inherited from init.
+allow rild vendor_cutback_socket:sock_file rw_file_perms;

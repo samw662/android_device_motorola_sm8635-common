@@ -97,6 +97,10 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/sm8650 \
     hardware/motorola
 
+# Privileged permissions for the Qualcomm Radio clients.
+PRODUCT_COPY_FILES += \
+    device/motorola/sm8635-common/configs/permissions/privapp-permissions-qti-radio.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-qti-radio.xml
+
 # Basic hardware features present in the stock product.
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml \
