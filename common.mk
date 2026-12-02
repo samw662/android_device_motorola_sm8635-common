@@ -52,7 +52,8 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
 
 PRODUCT_COPY_FILES += \
-    device/motorola/sm8635-common/init/init.qti.media.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.qti.media.rc
+    device/motorola/sm8635-common/init/init.qti.media.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.qti.media.rc \
+    device/motorola/sm8635-common/init/cnd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cnd.rc
 
 # PAL client used by the Qualcomm audio Codec2 hardware components.
 PRODUCT_PACKAGES += libpalclient
@@ -102,7 +103,7 @@ PRODUCT_COPY_FILES += \
     device/motorola/sm8635-common/configs/permissions/privapp-permissions-qti-radio.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-qti-radio.xml \
     device/motorola/sm8635-common/configs/permissions/qti-ims-uce-libraries.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/qti-ims-uce-libraries.xml
 
-PRODUCT_PACKAGES += Sm8635ImsTelephonyOverlay
+PRODUCT_PACKAGES += Sm8635ImsTelephonyOverlay Sm8635IwlanFrameworksOverlay
 
 # Basic hardware features present in the stock product.
 PRODUCT_COPY_FILES += \
