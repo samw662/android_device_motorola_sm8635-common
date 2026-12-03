@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs-data
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/sockets 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+    mkdir /data/vendor/log 0770 wifi wifi
+    mkdir /data/vendor/log/wifi 0770 wifi wifi
+    mkdir /dev/socket/wifihal 2770 wifi wifi
+
+    # The Wi-Fi HAL and LOWI exchange ranging requests over this socket directory.
+    mkdir /data/vendor/location 0770 gps gps
+    mkdir /dev/socket/location 0770 gps gps
+    mkdir /dev/socket/location/mq 0770 gps gps
+
+on early-boot
+    setprop wifi.interface wlan0
+
+service cnss-daemon /vendor/bin/cnss-daemon -n -l
+    class late_start
+    user system
+    group system inet net_admin wifi
+    capabilities NET_ADMIN
+
+service vendor.cnss_diag /vendor/bin/cnss_diag -q -f -t HELIUM
+    class main
+    user system
+    group system wifi inet sdcard_rw media_rw diag
+    oneshot
+
+on property:init.svc.vendor.cnss_diag=running
+    restorecon_recursive /data/vendor/wifi/wlan_logs
+
+# Start the Wi-Fi RTT daemon with the arguments and groups used by stock.
+service vendor.lowi-server /vendor/bin/lowi-server
+    class late_start
+    user gps
+    group gps wifi inet vendor_qti_diag
+
+on property:sys.shutdown.requested=*
+    write /sys/kernel/shutdown_wlan/shutdown 1
+    stop cnss-daemon

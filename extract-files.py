@@ -15,12 +15,14 @@ namespace_imports = [
     'device/motorola/sm8635-common',
     'hardware/motorola',
     'hardware/qcom-caf/sm8650',
+    'hardware/qcom-caf/wlan',
+    'hardware/qcom-caf/wlan/qcwcn',
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/dataservices',
 ]
 
 
-def stock_audio_lib(lib: str, partition: str, *args, **kwargs):
+def stock_vendor_lib(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_stock' if partition == 'vendor' else None
 
 
@@ -86,7 +88,8 @@ module = ExtractUtilsModule(
             'vendor.qti.hardware.bluetooth.audio-V2-ndk',
             'vendor.qti.hardware.bluetooth_audio@2.0',
             'vendor.qti.hardware.bluetooth_audio@2.1',
-        ): stock_audio_lib,
+            'libwifi-hal',
+        ): stock_vendor_lib,
     },
     blob_fixups={
         # CTWO STOCK17 A171SUVH.42-20-1 executables with direct HIDL store allocation.

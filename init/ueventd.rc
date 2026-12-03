@@ -1,3 +1,6 @@
+# Stock modem image firmware, including Kiwi WLAN.
+firmware_directories /vendor/firmware_mnt/image/
+
 # Stock Peripheral Manager remoteproc handles.
 /dev/remoteproc*          0640   system   system
 
@@ -31,3 +34,6 @@
 /dev/wwan_ioctl          0660   radio    radio
 /dev/rmnet_ctrl          0660   usb      usb
 /dev/dpl_ctrl            0660   usb      usb
+
+# Stock Qualcomm WLAN device permissions.
+/dev/wlan                0660   wifi     wifi

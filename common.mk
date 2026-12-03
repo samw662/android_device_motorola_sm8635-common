@@ -96,7 +96,16 @@ PRODUCT_SOONG_NAMESPACES += \
     device/motorola/sm8635-common \
     hardware/qcom-caf/bootctrl \
     hardware/qcom-caf/sm8650 \
+    hardware/qcom-caf/wlan/qcwcn \
     hardware/motorola
+
+PRODUCT_PACKAGES += \
+    hostapd \
+    wpa_supplicant \
+    wpa_supplicant.conf
+
+PRODUCT_COPY_FILES += \
+    device/motorola/sm8635-common/init/cnss.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cnss.rc
 
 # Privileged permissions for the Qualcomm Radio clients.
 PRODUCT_COPY_FILES += \
