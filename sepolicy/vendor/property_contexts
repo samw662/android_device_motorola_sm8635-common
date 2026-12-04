@@ -1,3 +1,5 @@
+ctl.start$vendor.keymint-qti u:object_r:vendor_qseecom_start_prop:s0 exact string
 ctl.start$vendor.qseecom-service u:object_r:vendor_qseecom_start_prop:s0 exact string
 ctl.start$vendor.qseecomd u:object_r:vendor_qseecom_start_prop:s0 exact string
 vendor.log.ssr.fdump_mpanic u:object_r:vendor_ssr_prop:s0 exact string
+ctl.start$vendor.gatekeeper_default u:object_r:vendor_qseecom_start_prop:s0 exact string

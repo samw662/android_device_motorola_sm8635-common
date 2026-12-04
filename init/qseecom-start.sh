@@ -10,4 +10,11 @@ for node in /dev/smcinvoke /dev/dma_heap/qcom,qseecom /dev/dma_heap/qcom,qseecom
     fi
 done
 
-setprop ctl.start vendor.qseecomd && setprop ctl.start vendor.qseecom-service
+setprop ctl.start vendor.qseecomd &&
+    setprop ctl.start vendor.qseecom-service &&
+    setprop ctl.start vendor.keymint-qti || exit 1
+
+# Retain the stock backend selection; never start an SPU replacement.
+if [ "$(getprop vendor.gatekeeper.is_security_level_spu)" = 0 ]; then
+    setprop ctl.start vendor.gatekeeper_default
+fi

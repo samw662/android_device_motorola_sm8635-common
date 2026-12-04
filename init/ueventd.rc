@@ -46,3 +46,6 @@ subsystem mem_buf_vm
 
 # Stock Qualcomm WLAN device permissions.
 /dev/wlan                0660   wifi     wifi
+
+# ST54L eSE GPIO used by the stock system-owned secure element service.
+/dev/st54spi_gpio 0660 system system
