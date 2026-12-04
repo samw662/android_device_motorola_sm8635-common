@@ -1,0 +1,10 @@
+vendor_internal_prop(vendor_qseecom_start_prop)
+
+set_prop(vendor_modprobe, vendor_qseecom_start_prop)
+allow vendor_modprobe vendor_configs_file:file r_file_perms;
+
+allow { vendor_init vendor_modprobe } {
+    vendor_dmabuf_qseecom_heap_device
+    vendor_dmabuf_qseecom_ta_heap_device
+}:chr_file getattr;
+allow vendor_modprobe tee_device:chr_file getattr;

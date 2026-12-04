@@ -92,6 +92,18 @@ module = ExtractUtilsModule(
         ): stock_vendor_lib,
     },
     blob_fixups={
+        # Start QSEECom only through the device-local kernel interface check.
+        'vendor/etc/init/qseecomd.rc': blob_fixup()
+            .regex_replace(r'(?m)^on init\n    start vendor\.qseecomd\n\n', '')
+            .regex_replace(r'(?m)^    class core$(?!\n    disabled$)', '    class core\n    disabled'),
+        'vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc': blob_fixup()
+            .regex_replace(r'(?m)^on init\n    start qseecom-service\n\n', '')
+            .regex_replace(r'(?m)^service qseecom-service ', 'service vendor.qseecom-service ')
+            .regex_replace(r'(?m)^    class hal$(?!\n    disabled$)', '    class hal\n    disabled')
+            .regex_replace(
+                r'(?m)^    interface aidl vendor\.qti\.hardware\.qseecom(?:\.IQSEECom/default)?\n',
+                '',
+            ),
         # CTWO STOCK17 A171SUVH.42-20-1 executables with direct HIDL store allocation.
         'vendor/bin/hw/vendor.qti.media.c2@1.0-service': blob_fixup().call(
             fix_component_store_allocation, 0x29c8,

@@ -166,6 +166,10 @@ on post-fs
     exec_start gki.modprobe
     start vendor.modprobe
     wait_for_prop vendor.all.modules.ready 1
+    wait /dev/smcinvoke
+    wait /dev/dma_heap/qcom,qseecom
+    wait /dev/dma_heap/qcom,qseecom-ta
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/sh /vendor/etc/qseecom-start.sh
 
 service gki.modprobe /vendor/bin/system_dlkm_modprobe.sh
     class main
