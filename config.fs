@@ -49,6 +49,9 @@ value: 5104
 [AID_VENDOR_DBVC]
 value: 5114
 
+[AID_VENDOR_FINGERP]
+value: 5115
+
 [AID_VENDOR_DTV]
 value: 5119
 
