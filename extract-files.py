@@ -92,6 +92,16 @@ module = ExtractUtilsModule(
         ): stock_vendor_lib,
     },
     blob_fixups={
+        # Gatekeeper uses the same verified kernel interfaces as KeyMint.
+        'vendor/etc/init/android.hardware.gatekeeper-service-qti.rc': blob_fixup()
+            .regex_replace(
+                r'(?m)^on property:vendor\.gatekeeper\.is_security_level_spu=0\n'
+                r'    enable vendor\.gatekeeper_default\n?', '',
+            ),
+        # Start the TEE KeyMint provider after the QSEECom device checks.
+        'vendor/etc/init/android.hardware.security.keymint-service-qti.rc': blob_fixup()
+            .regex_replace(r'(?m)^on init\n    start vendor\.keymint-qti\n\n', '')
+            .regex_replace(r'(?m)^    class early_hal$(?!\n    disabled$)', '    class early_hal\n    disabled'),
         # Start QSEECom only through the device-local kernel interface check.
         'vendor/etc/init/qseecomd.rc': blob_fixup()
             .regex_replace(r'(?m)^on init\n    start vendor\.qseecomd\n\n', '')

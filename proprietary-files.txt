@@ -37,6 +37,19 @@ vendor/lib64/vendor.qti.hardware.secureprocessor.config@1.0.so
 vendor/lib64/vendor.qti.hardware.secureprocessor.device-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.secureprocessor.device@1.0.so
 
+# Qualcomm TEE KeyMint and its Keymaster transport libraries.
+vendor/bin/hw/android.hardware.security.keymint-service-qti
+vendor/etc/init/android.hardware.security.keymint-service-qti.rc
+vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml
+vendor/lib64/libkeymasterdeviceutils.so
+vendor/lib64/libkeymasterutils.so
+vendor/lib64/libqtikeymint.so
+
+# Qualcomm Gatekeeper, sharing the stock KeyMint TEE transport.
+vendor/bin/hw/android.hardware.gatekeeper-service-qti
+vendor/etc/init/android.hardware.gatekeeper-service-qti.rc
+vendor/lib64/hw/libqtigatekeeper.so
+
 # Widevine AIDL provider, including its init, VINTF and private crypto library.
 # The widevine TA is supplied by CTWO's modem image at firmware_mnt/image.
 vendor/apex/com.google.android.widevine.nonupdatable.apex

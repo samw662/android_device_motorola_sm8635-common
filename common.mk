@@ -79,6 +79,7 @@ PRODUCT_PACKAGES += \
     init.qti.display_boot.rc \
     init.qti.display_boot.sh \
     toolbox_vendor \
+    android.hardware.hardware_keystore_V3.xml \
     sm8635_kiwi_WCNSS_prc_cfg_ini_symlink \
     sm8635_kiwi_WCNSS_qcom_cfg_ini_symlink \
     sm8635_kiwi_wlan_mac_bin_symlink \
