@@ -10,6 +10,15 @@ firmware_directories /vendor/firmware_mnt/image/
 /dev/qce                 0660   system   drmrpc
 /dev/smcinvoke           0660   system   drmrpc
 
+subsystem mem_buf_vm
+    devname uevent_devpath
+    dirname /dev/mem_buf_vm
+
+/dev/mem_buf_vm/*              0444   system   system
+/dev/dma_heap/qcom,qseecom      0444   system   system
+/dev/dma_heap/qcom,qseecom-ta   0444   system   system
+/dev/dma_heap/qcom,display      0444   system   system
+
 # Stock Qualcomm audio DSP and AGM device permissions.
 /dev/adsprpc-smd          0664   system   system
 /dev/adsprpc-smd-secure   0644   system   system

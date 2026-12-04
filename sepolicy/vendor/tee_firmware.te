@@ -1,0 +1,7 @@
+# The stock TA loaders search the read-only modem firmware mount.
+allow { vendor_ssgtzd vendor_hal_secureprocessor_qti } firmware_file:dir search;
+allow { vendor_ssgtzd vendor_hal_secureprocessor_qti } firmware_file:file r_file_perms;
+
+# Widevine reads its signed TA from the read-only modem firmware mount.
+allow hal_drm_widevine firmware_file:dir search;
+allow hal_drm_widevine firmware_file:file { getattr open read };
