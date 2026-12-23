@@ -163,3 +163,7 @@ $(call inherit-product, vendor/motorola/sm8635-common/sm8635-common-vendor.mk)
 PRODUCT_PACKAGES += \
     sm8635_rfs_msm_mpss_readonly_fsg_symlink \
     sm8635_rfs_msm_mpss_readonly_vendor_fsg_symlink
+
+# Motorola gestures and device actions
+PRODUCT_PACKAGES += \
+    MotoActions
