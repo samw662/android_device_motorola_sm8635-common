@@ -1157,3 +1157,10 @@ vendor/lib64/libxtadapter.so|895bc8cd8cf7c19606a624ebe39901d249b0e6cf
 vendor/lib64/qcril_client.so|a81ea59522417587177c33c98fc9f12da347fdc0
 vendor/lib64/vendor.qti.gnss-V5-ndk.so|d3b03cce324d06b85a5c12a363400895675170c5
 vendor/lib64/vendor.qti.gnss-service.so|5a3e203531a4cff855da3782cbde24bf7470dad4
+
+# Transmit power service (ITxPwrService and IQHDC, requested by the GNSS HAL)
+vendor/bin/qms
+vendor/etc/init/qms.rc
+vendor/etc/seccomp_policy/qms.policy
+vendor/etc/vintf/manifest/qms-saidl.xml
+vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so

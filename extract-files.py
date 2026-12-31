@@ -88,6 +88,20 @@ def fix_ctwo_cne(_ctx, _file, file_path, **_kwargs):
         raise ValueError('Unexpected output from ctwo CNE fixup')
 
 
+def fix_ctwo_qms(_ctx, _file, file_path, **_kwargs):
+    path = Path(file_path)
+    before = 'be254b7b4b5bbcbe9ec1bc0b4444fa4a9454d8ad00478ccff02d9b73d3c5492e'
+    after = '149f343f8ba8b22d9954822909c331b48a46bbb1af324e8079b1d07516f336c8'
+    digest = sha256(path.read_bytes()).hexdigest()
+    if digest == after:
+        return
+    if digest != before:
+        raise ValueError('Unexpected qms, check its ABI first')
+    fix_binder_trace_imports(path)
+    if sha256(path.read_bytes()).hexdigest() != after:
+        raise ValueError('Unexpected output from ctwo QMS fixup')
+
+
 def fix_ctwo_dpm(_ctx, _file, file_path, **_kwargs):
     path = Path(file_path)
     before = '95d2cf4403a667b89bc68c9d505460644920c32d9d8fac868d9de7e13b10741b'
@@ -232,6 +246,7 @@ module = ExtractUtilsModule(
         ),
         'vendor/lib64/libcne.so': blob_fixup().call(fix_ctwo_cne),
         'vendor/lib64/vendor.libdpmframework.so': blob_fixup().call(fix_ctwo_dpm),
+        'vendor/bin/qms': blob_fixup().call(fix_ctwo_qms),
         'vendor/lib64/libgui_ctwo.so': blob_fixup().call(fix_ctwo_gui),
         # The stock bridge has vendor-only APIs and uses the Sensors V2 parcelables.
         'vendor/lib64/android.frameworks.sensorservice-V1-ndk_stock.so':
