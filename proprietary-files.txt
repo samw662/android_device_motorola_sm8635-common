@@ -48,6 +48,14 @@ vendor/lib64/vendor.qti.hardware.secureprocessor.config@1.0.so
 vendor/lib64/vendor.qti.hardware.secureprocessor.device-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.secureprocessor.device@1.0.so
 
+# Stock post-boot kernel tuning (s2idle, low power states, WALT)
+vendor/bin/init.kernel.post_boot-cliffs.sh
+vendor/bin/init.kernel.post_boot-cliffs_2_2_1.sh
+vendor/bin/init.kernel.post_boot-cliffs_2_3_0.sh
+vendor/bin/init.kernel.post_boot-cliffs_3_3_1.sh
+vendor/bin/init.kernel.post_boot-cliffs_default_3_4_1.sh
+vendor/bin/init.kernel.post_boot.sh
+
 # Qualcomm TEE KeyMint and its Keymaster transport libraries.
 vendor/bin/hw/android.hardware.security.keymint-service-qti
 vendor/etc/init/android.hardware.security.keymint-service-qti.rc
