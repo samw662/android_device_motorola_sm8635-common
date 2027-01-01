@@ -818,12 +818,14 @@ vendor/lib64/libcamxcommonutils.so
 vendor/lib64/libcamxexternalformatutils.so
 vendor/lib64/libcamxfdengine.so
 vendor/lib64/libcamxhwnodecontext.so|ce6f59cc69a93104ac1360cc8477fcf7f7c36220|b76f9cf4c27182770e71851f2eda5e11fd48cd45
+vendor/lib64/libcamxifestriping.so|917e7eac6d56ed7f8965aec1954445bfb8621278|84d70d1f8c5f64dbc8e180fa30fed81c9dcfa034
 vendor/lib64/libcamximageformatutils.so|7bdba6254ffe3568e51d554c3b007f031b06787f|815f4cd47867f1444dc182aa727b167fdd26a527
 vendor/lib64/libcamxncsdatafactory.so|ed2d4855b2c36f34280487df0206137f40da3087|ba3603342cec89e0a7d957c3f0a22153a20a84f2
 vendor/lib64/libcamxqsatalgo.so
 vendor/lib64/libcamxsettingsmanager.so
 vendor/lib64/libcamxstatscore.so
 vendor/lib64/libcamxswispiqmodule.so
+vendor/lib64/libcamxswprocessalgo.so
 vendor/lib64/libchifeature2.so|23c206c0ccce4456c2a6b2f7b69a6e73e55d86c3|5a6f2462f76ccdb97be3c336d6bf06bc06198bbe
 vendor/lib64/libchilog.so
 vendor/lib64/libcom.qti.chinodeutils.so
@@ -864,6 +866,7 @@ vendor/lib64/libsensorslog.so
 vendor/lib64/libsns_direct_channel_stub.so
 vendor/lib64/libsnsapi.so
 vendor/lib64/libsynx.so
+vendor/lib64/libtfestriping.so|1ab2f49f6ece7723486eab3ba0c8e5ba2e3590d9|568d1a003ad340683e4a0460e02f4e7434d2fe25
 vendor/lib64/libthermalclient.so
 vendor/lib64/libthreadutils.so
 vendor/lib64/libtriplecam_video_optical_zoom.so
