@@ -26,10 +26,12 @@ service cnss-daemon /vendor/bin/cnss-daemon -n -l
     group system inet net_admin wifi
     capabilities NET_ADMIN
 
+# Firmware log collector, kept for debugging. Nothing starts it.
 service vendor.cnss_diag /vendor/bin/cnss_diag -q -f -t HELIUM
     class main
     user system
     group system wifi inet sdcard_rw media_rw diag
+    disabled
     oneshot
 
 on property:init.svc.vendor.cnss_diag=running
